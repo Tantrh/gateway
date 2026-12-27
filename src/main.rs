@@ -1,7 +1,7 @@
 #![forbid(unsafe_code)]
 #![deny(rust_2018_idioms)]
 
-//! CLI entrypoint for `srx-gateway` (`SharbhDev/gateway`).
+//! CLI entrypoint for `srx-gateway` (`Tantrh/gateway`).
 
 use gateway::canary::CanaryProbeVerdict;
 #[cfg(unix)]

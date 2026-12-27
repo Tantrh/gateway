@@ -7,7 +7,7 @@
 
 ## Overview
 
-`SharbhDev/gateway` builds `srx-gateway`, a stateless pure-Rust (`Apache-2.0`) inference router designed for Sharbh (`ADR-0014`).
+`Tantrh/gateway` builds `srx-gateway`, a stateless pure-Rust (`Apache-2.0`) inference router designed for Sharbh (`ADR-0014`).
 It provides two non-colliding billing modes:
 
 * **`metered`:** Prepaid pay-as-you-go with atomic pre-flight worst-case reservations, `Idempotency-Key` deduplication, and bill-on-disconnect settlement.
