@@ -19,7 +19,16 @@ It provides two non-colliding billing modes:
 * **Tenant isolation:** Authenticates `Authorization: Bearer srx_gw_*` with constant-time SHA-256 verification, rejects cookies, derives per-tenant HMAC-SHA256 `prompt_cache_key` values, and shards upstream API keys by risk tier.
 * **Route attestations:** Signs canonical RFC 8785 JCS route receipts with Ed25519 in `x-srx-route-attestation`.
 * **Quantization canaries:** Runs deterministic temperature-0 JSON probes and quarantines degraded upstream hosts.
-* **Hosted gate:** Hosted multi-tenant `api.sharbh.dev` and `console.sharbh.dev` wait until after Sharbh `v0.1.0` GA.
+* **Hosted gate:** Hosted multi-tenant `api.sharbh.dev` and `console.sharbh.dev` wait until after Sharbh `v0.1.0` GA (`18`-crate `L0`–`L1` core per `ADR-0034`).
+
+## Sharbh Ecosystem (`Apache-2.0`)
+
+All four ecosystem pillars and this gateway use `Apache-2.0`:
+
+* **Sharbh:** [sharbh.dev](https://sharbh.dev/) — Local-first Rust runtime for isolated code agents.
+* **Shulni:** [shulni.dev](https://shulni.dev/) — Explicit-effect systems language with strict ISO C11 and WASI 0.3 output.
+* **Prangri:** [prangri.dev](https://prangri.dev/) — Security-hardened UI toolkit for Shulni (`.sn`).
+* **Mandrh:** [mandrh.dev](https://mandrh.dev/) — Capability-isolated Agentic OS substrate (`ADR-0033`).
 
 ## Canonical `X-Srx-*` Response Headers
 
