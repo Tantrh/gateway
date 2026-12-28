@@ -26,6 +26,12 @@ fn print_help() {
     println!("  srx-gateway canary-once --config <path>");
     println!("  srx-gateway keygen --out <path> [--force]");
     println!("  srx-gateway tenant-keygen --out <path> [--force]");
+    println!("  srx-gateway --version");
+    println!("  srx-gateway --help");
+}
+
+fn format_version() -> String {
+    format!("srx-gateway {}", env!("CARGO_PKG_VERSION"))
 }
 
 fn is_valid_cli_path(raw: &str) -> bool {
@@ -109,6 +115,14 @@ async fn main() -> ExitCode {
                 return ExitCode::FAILURE;
             }
             print_help();
+            ExitCode::SUCCESS
+        }
+        "--version" | "-V" => {
+            if let Some(other) = args.next() {
+                eprintln!("error: unknown argument '{other}'");
+                return ExitCode::FAILURE;
+            }
+            println!("{}", format_version());
             ExitCode::SUCCESS
         }
         "serve" => {
@@ -369,5 +383,13 @@ mod tests {
         assert!(parse_out_args(&mut to_iter(&["--out", "a\0b.hex"])).is_err());
         assert!(parse_out_args(&mut to_iter(&["--out"])).is_err());
         assert!(parse_out_args(&mut to_iter(&["--force"])).is_err());
+    }
+
+    #[test]
+    fn format_version_includes_binary_name_and_pkg_version() {
+        assert_eq!(
+            format_version(),
+            format!("srx-gateway {}", env!("CARGO_PKG_VERSION"))
+        );
     }
 }
