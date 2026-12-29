@@ -42,6 +42,29 @@ All four ecosystem pillars and this gateway use `Apache-2.0`:
 * `x-srx-limit-kind` (`burst`, `rolling_5h`, `rolling_7d`, `rolling_30d`)
 * `x-srx-route-attestation`
 
+## Install (`0.0.1`)
+
+Pre-GA `0.0.1` binaries, manifests, and multi-arch OCI images ship on every supported channel.
+
+| Channel | Command |
+| :--- | :--- |
+| **Homebrew** | `brew tap Tantrh/tap && brew install Tantrh/tap/srx-gateway` |
+| **Scoop (Windows)** | `scoop bucket add sharbh https://github.com/Tantrh/scoop-bucket && scoop install sharbh/srx-gateway` |
+| **Verified POSIX Installer** | `curl -fsSL https://sharbh.dev/install.sh \| sh -s -- --tool gateway` |
+| **Verified PowerShell Installer** | `iwr -useb https://sharbh.dev/install.ps1 \| iex` (pass `-Tool gateway`) |
+| **Nix Flake** | `nix run github:Tantrh/gateway -- --version` (or `github:Tantrh/packages#srx-gateway`) |
+| **WinGet, AUR, Chocolatey** | Manifests live at [Tantrh/packages](https://github.com/Tantrh/packages) |
+| **`cargo-binstall`** | `[package.metadata.binstall]` in `Cargo.toml` |
+| **OCI Container (`linux/amd64`, `arm64`)** | `docker run --rm ghcr.io/tantrh/gateway:0.0.1 --version` |
+
+Verify `SHA256SUMS.sig` with OpenSSH and `.srx/allowed_signers` (principal `sarvex@gateway`), or verify SLSA v1 provenance:
+
+```sh
+ssh-keygen -Y verify -f .srx/allowed_signers -I sarvex@gateway -n file -s SHA256SUMS.sig < SHA256SUMS
+gh attestation verify <archive-file> --repo Tantrh/gateway
+gh attestation verify oci://ghcr.io/tantrh/gateway:0.0.1 --owner Tantrh
+```
+
 ## Quick Start (Self-Hosted)
 
 Store no raw secrets inside the JSON config file.
